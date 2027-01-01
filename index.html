@@ -1,28 +1,30 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="ThesisGate" />
+  <meta name="theme-color" content="#F7F7F5" />
   <title>ThesisGate</title>
-  <!-- Tailwind CSS CDN -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
-      --bg-grouped: #F2F2F7;
-      --bg-card: #FFFFFF;
-      --bg-tertiary: #F2F2F7;
-      --label-primary: #1C1C1E;
-      --label-secondary: #8E8E93;
-      --label-tertiary: #AEAEB2;
-      --separator: #E5E5EA;
-      --apple-blue: #007AFF;
-      --apple-blue-hover: #0066D6;
-      --apple-green: #34C759;
-      --apple-red: #FF3B30;
-      --apple-orange: #FF9500;
-      --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.04), 0 4px 16px rgba(0, 0, 0, 0.03);
-      --ease-apple: cubic-bezier(0.25, 0.1, 0.25, 1);
+      --bg: #F7F7F5;
+      --surface: #FFFFFF;
+      --border: #ECECE7;
+      --ink: #141414;
+      --muted: #7C7C77;
+      --mint: #C5F3C5;
+      --mint-deep: #1E6B2E;
+      --lavender: #C8B7FF;
+      --lavender-deep: #4A2FB8;
+      --coral: #FDE2E1;
+      --coral-deep: #B42318;
     }
 
     * {
@@ -33,459 +35,1405 @@
     html, body {
       margin: 0;
       padding: 0;
-      background-color: var(--bg-grouped);
-      color: var(--label-primary);
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
-      font-size: 15px;
-      line-height: 1.45;
+      background-color: #EBEBE6;
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
     }
 
     .tnum {
-      font-feature-settings: "tnum" 1;
       font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum" 1;
     }
 
-    /* Frosted Glass Sticky Header */
-    .apple-header {
-      background: rgba(242, 242, 247, 0.8);
-      backdrop-filter: saturate(180%) blur(20px);
-      -webkit-backdrop-filter: saturate(180%) blur(20px);
-      border-bottom: 0.5px solid rgba(60, 60, 67, 0.12);
-    }
-
-    /* Apple Surface Card */
-    .apple-card {
-      background: var(--bg-card);
-      border-radius: 16px;
-      box-shadow: var(--shadow-card);
-    }
-
-    .apple-inner {
-      background: #F7F7FA;
-      border-radius: 12px;
-    }
-
-    /* Segmented Control */
-    .segmented-control {
-      display: inline-grid;
-      grid-auto-flow: column;
-      grid-auto-columns: 1fr;
-      background: rgba(118, 118, 128, 0.12);
-      border-radius: 9999px;
-      padding: 3px;
+    .app-shell {
+      max-width: 440px;
+      min-height: 100vh;
+      margin: 0 auto;
+      background-color: var(--bg);
       position: relative;
+      padding-bottom: 104px;
     }
 
-    .segmented-btn {
-      border: none;
-      background: transparent;
-      color: var(--label-primary);
-      font-size: 13px;
-      font-weight: 500;
-      padding: 6px 18px;
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      box-shadow: 0 2px 10px rgba(20, 20, 20, 0.025);
+    }
+
+    .icon-circle {
+      width: 40px;
+      height: 40px;
       border-radius: 9999px;
-      cursor: pointer;
-      transition: background-color 0.2s var(--ease-apple), box-shadow 0.2s var(--ease-apple), color 0.18s var(--ease-apple);
-      white-space: nowrap;
-    }
-
-    .segmented-btn.active {
-      background: #FFFFFF;
-      font-weight: 600;
-      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08), 0 1px 1px rgba(0, 0, 0, 0.04);
-    }
-
-    /* Pill Selector */
-    .pill-btn {
-      border-radius: 9999px;
-      font-size: 13px;
-      font-weight: 600;
-      padding: 7px 16px;
-      transition: all 0.18s var(--ease-apple);
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .pill-btn.active {
-      background: var(--apple-blue);
-      color: #FFFFFF;
-      box-shadow: 0 2px 8px rgba(0, 122, 255, 0.28);
-    }
-
-    .pill-btn.inactive {
-      background: #FFFFFF;
-      color: var(--label-primary);
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
-    }
-
-    .pill-btn.inactive:hover {
-      background: #F9F9FC;
-    }
-
-    /* Native-feel Inputs */
-    .apple-input {
-      width: 100%;
-      background: #F2F2F7;
-      border: 1.5px solid transparent;
-      border-radius: 10px;
-      padding: 9px 12px;
-      font-size: 14px;
-      color: var(--label-primary);
-      outline: none;
-      transition: background-color 0.18s var(--ease-apple), border-color 0.18s var(--ease-apple), box-shadow 0.18s var(--ease-apple);
-    }
-
-    .apple-input:focus {
-      background: #FFFFFF;
-      border-color: var(--apple-blue);
-      box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.12);
-    }
-
-    .apple-input::placeholder {
-      color: var(--label-tertiary);
-    }
-
-    /* iOS Circular Checkbox */
-    .ios-check {
-      width: 22px;
-      height: 22px;
-      border-radius: 9999px;
-      border: 1.75px solid #C7C7CC;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--ink);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      flex-shrink: 0;
-      background: #FFFFFF;
-      transition: all 0.18s var(--ease-apple);
       cursor: pointer;
+      transition: transform 0.14s ease;
     }
+    .icon-circle:active { transform: scale(0.92); }
 
-    .ios-check.checked {
-      background: var(--apple-blue);
-      border-color: var(--apple-blue);
-      transform: scale(1.03);
-    }
-
-    .ios-check svg {
-      width: 12px;
-      height: 12px;
-      stroke: #FFFFFF;
-      stroke-width: 2.6;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-      fill: none;
-      opacity: 0;
-      transform: scale(0.6);
-      transition: all 0.18s var(--ease-apple);
-    }
-
-    .ios-check.checked svg {
-      opacity: 1;
-      transform: scale(1);
-    }
-
-    /* Apple Range Slider */
-    input[type="range"].apple-slider {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 100%;
-      height: 4px;
+    .filter-pill {
+      padding: 8px 16px;
       border-radius: 9999px;
-      background: #E5E5EA;
-      outline: none;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
       cursor: pointer;
+      transition: all 0.18s ease;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: #555550;
+    }
+    .filter-pill.active {
+      background: var(--ink);
+      color: #FFFFFF;
+      border-color: var(--ink);
     }
 
-    input[type="range"].apple-slider::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 22px;
-      height: 22px;
+    .btn-black {
+      background: var(--ink);
+      color: #FFFFFF;
+      border: 1px solid var(--ink);
       border-radius: 9999px;
-      background: #FFFFFF;
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18), 0 0 0 0.5px rgba(0, 0, 0, 0.06);
+      font-weight: 600;
+      font-size: 13px;
       cursor: pointer;
-      transition: transform 0.15s var(--ease-apple);
+      transition: transform 0.14s ease, opacity 0.14s ease;
     }
+    .btn-black:active { transform: scale(0.97); }
 
-    input[type="range"].apple-slider::-webkit-slider-thumb:active {
-      transform: scale(1.1);
-    }
-
-    input[type="range"].apple-slider::-moz-range-thumb {
-      width: 22px;
-      height: 22px;
+    .btn-outline {
+      background: #FFFFFF;
+      color: var(--ink);
+      border: 1px solid #141414;
       border-radius: 9999px;
-      background: #FFFFFF;
-      border: 0.5px solid rgba(0, 0, 0, 0.06);
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18);
+      font-weight: 600;
+      font-size: 13px;
       cursor: pointer;
+      transition: transform 0.14s ease;
     }
+    .btn-outline:active { transform: scale(0.97); }
 
-    /* Hide scrollbar on horizontal pill bar */
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
+    .btn-outline-soft {
+      background: rgba(255, 255, 255, 0.55);
+      color: var(--ink);
+      border: 1px solid rgba(20, 20, 20, 0.25);
+      border-radius: 9999px;
+      font-weight: 600;
+      font-size: 12.5px;
+      cursor: pointer;
+      transition: transform 0.14s ease;
     }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
+    .btn-outline-soft:active { transform: scale(0.97); }
 
-    /* Soft hairline divider */
-    .apple-divider {
-      border-bottom: 0.5px solid var(--separator);
+    /* Pastel cards */
+    .pastel-mint {
+      background: var(--mint);
+      position: relative;
+      overflow: hidden;
     }
-
-    /* Smooth expandable info panel */
-    .info-panel {
-      display: grid;
-      grid-template-rows: 0fr;
-      transition: grid-template-rows 0.22s var(--ease-apple), opacity 0.2s var(--ease-apple);
-      opacity: 0;
-    }
-    .info-panel.open {
-      grid-template-rows: 1fr;
-      opacity: 1;
-    }
-    .info-panel > div {
+    .pastel-lavender {
+      background: var(--lavender);
+      position: relative;
       overflow: hidden;
     }
 
-    /* Soft select dropdown */
-    select.apple-select {
+    /* Inputs */
+    .fin-input {
+      width: 100%;
+      background: #F7F7F5;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 9px 12px;
+      font-size: 13.5px;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+    .fin-input:focus {
+      border-color: var(--ink);
+      background: #FFFFFF;
+    }
+
+    .fin-select {
+      width: 100%;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 10px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      outline: none;
       appearance: none;
       -webkit-appearance: none;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238E8E93' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23141414' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
       background-repeat: no-repeat;
       background-position: right 12px center;
       padding-right: 34px;
     }
+
+    /* Range sliders */
+    input[type="range"].fintech-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 9999px;
+      background: #E8E8E2;
+      outline: none;
+      cursor: pointer;
+    }
+    input[type="range"].fintech-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 9999px;
+      background: #141414;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+      cursor: pointer;
+    }
+    input[type="range"].fintech-slider::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 9999px;
+      background: #141414;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+      cursor: pointer;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 440px;
+      background: #FFFFFF;
+      border-top: 1px solid var(--border);
+      padding: 8px 12px calc(10px + env(safe-area-inset-bottom));
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      align-items: center;
+      z-index: 40;
+    }
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      background: transparent;
+      border: none;
+      color: #8E8E88;
+      font-size: 10.5px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 2px 0;
+      transition: color 0.15s ease;
+    }
+    .nav-item.active {
+      color: var(--ink);
+    }
+    .fab-center {
+      width: 48px;
+      height: 48px;
+      border-radius: 9999px;
+      background: var(--ink);
+      color: #FFFFFF;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: -20px auto 0;
+      box-shadow: 0 8px 20px rgba(20, 20, 20, 0.25);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    .fab-center:active { transform: scale(0.92); }
+
+    /* Hide scrollbars */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 20, 20, 0.45);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      z-index: 60;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 12px;
+    }
+    .modal-backdrop.open { display: flex; }
+    @media (min-width: 500px) {
+      .modal-backdrop { align-items: center; }
+    }
+    .modal-sheet {
+      width: 100%;
+      max-width: 416px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 20px;
+      max-height: 88vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.18);
+    }
   </style>
 </head>
-<body class="min-h-screen pb-16">
+<body>
+  <div class="app-shell">
 
-  <!-- Toast Pill Notification -->
-  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-200 translate-y-2">
-    <div class="bg-[#1C1C1E]/90 backdrop-blur-md text-white text-[13px] font-medium px-4 py-2 rounded-full shadow-lg" id="toast-text"></div>
-  </div>
-
-  <!-- Apple-Style Alert Sheet (No native alert/confirm) -->
-  <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/25 backdrop-blur-sm p-4">
-    <div class="w-full max-w-xs bg-white/95 backdrop-blur-xl rounded-2xl shadow-2xl overflow-hidden text-center">
-      <div class="p-5 pb-4">
-        <h3 id="confirm-title" class="text-[16px] font-semibold text-[#1C1C1E] mb-1">Confirm</h3>
-        <p id="confirm-message" class="text-[13px] text-[#8E8E93] leading-relaxed"></p>
-      </div>
-      <div class="grid grid-cols-2 border-t border-[#E5E5EA]">
-        <button id="confirm-cancel-btn" class="py-3 text-[15px] font-normal text-[#007AFF] border-r border-[#E5E5EA] hover:bg-black/5 transition-colors">Cancel</button>
-        <button id="confirm-ok-btn" class="py-3 text-[15px] font-semibold text-[#FF3B30] hover:bg-black/5 transition-colors">Delete</button>
-      </div>
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 -translate-y-2 transition-all duration-200">
+      <div id="toast-text" class="bg-[#141414] text-white text-[12px] font-semibold px-4 py-2 rounded-full shadow-lg whitespace-nowrap"></div>
     </div>
-  </div>
 
-  <!-- Translucent Sticky Header with Segmented Control -->
-  <header class="apple-header sticky top-0 z-40">
-    <div class="mx-auto max-w-4xl px-4 sm:px-6 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+    <!-- =================================================== -->
+    <!-- TAB 1: HOME / CHECKLIST OVERVIEW                    -->
+    <!-- =================================================== -->
+    <section id="tab-home" class="px-4 pt-5 space-y-5">
+      <!-- Header -->
       <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-full bg-[#141414] text-white font-extrabold text-[13px] flex items-center justify-center tracking-tight">TG</div>
+          <div>
+            <div class="text-[14px] font-bold leading-tight text-[#141414]">ThesisGate</div>
+            <div class="text-[11px] text-[#7C7C77] font-medium">Pre-Buy Command</div>
+          </div>
+        </div>
         <div class="flex items-center gap-2">
-          <div class="w-7 h-7 rounded-lg bg-[#007AFF] flex items-center justify-center shadow-sm">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="20 6 9 17 4 12"></polyline>
+          <button type="button" onclick="switchTab('log')" class="icon-circle relative" aria-label="Activity">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
             </svg>
-          </div>
-          <span class="text-[17px] font-semibold tracking-tight text-[#1C1C1E]">ThesisGate</span>
+            <span class="w-2 h-2 rounded-full bg-[#EF4444] absolute top-2 right-2.5"></span>
+          </button>
+          <button type="button" onclick="openBackupModal()" class="icon-circle" aria-label="Settings">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+          </button>
         </div>
-        <button onclick="exportBackup()" class="sm:hidden text-[13px] font-medium text-[#007AFF] hover:opacity-75 transition-opacity">Export</button>
       </div>
 
-      <div class="segmented-control w-full sm:w-auto">
-        <button data-tab="checklist" onclick="switchTab('checklist')" class="segmented-btn active">Checklist</button>
-        <button data-tab="arena" onclick="switchTab('arena')" class="segmented-btn">Arena</button>
-        <button data-tab="log" onclick="switchTab('log')" class="segmented-btn">Log</button>
+      <!-- Horizontal Filter Pills -->
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
+        <button type="button" data-filter="all" onclick="setHomeFilter('all')" class="filter-pill active">All Stocks</button>
+        <button type="button" data-filter="passed" onclick="setHomeFilter('passed')" class="filter-pill">Passed</button>
+        <button type="button" data-filter="watchlist" onclick="setHomeFilter('watchlist')" class="filter-pill">Watchlist</button>
+        <button type="button" data-filter="checklist" onclick="setHomeFilter('checklist')" class="filter-pill">Checklist</button>
       </div>
 
-      <div class="hidden sm:flex items-center gap-4">
-        <button onclick="exportBackup()" class="text-[13px] font-medium text-[#007AFF] hover:opacity-70 transition-opacity">Export</button>
-        <button onclick="confirmResetData()" class="text-[13px] font-medium text-[#8E8E93] hover:text-[#FF3B30] transition-colors">Reset</button>
-      </div>
-    </div>
-  </header>
-
-  <!-- Main Workspace -->
-  <main class="mx-auto max-w-4xl px-4 sm:px-6 pt-6 space-y-6">
-
-    <!-- ========================================== -->
-    <!-- TAB 1: CHECKLIST (PRE-BUY SCORECARD)       -->
-    <!-- ========================================== -->
-    <section id="tab-checklist" class="space-y-5">
-
-      <!-- Horizontal Pill Selector -->
-      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="company-pills">
-        <!-- Populated by JS -->
+      <!-- Portfolio Overview Carousel -->
+      <div class="space-y-2.5">
+        <div class="flex items-center justify-between px-0.5">
+          <h2 class="text-[16px] font-bold text-[#141414]">Portfolio Overview</h2>
+          <button type="button" onclick="openStockModal('edit')" class="text-[12px] font-semibold text-[#7C7C77] hover:text-[#141414]">Edit active</button>
+        </div>
+        <div id="home-carousel" class="flex gap-3 overflow-x-auto no-scrollbar pb-1 snap-x snap-mandatory"></div>
       </div>
 
-      <!-- Company Identity & Valuation Card -->
-      <div class="apple-card p-5 sm:p-6 space-y-5">
-        <div class="flex flex-wrap items-start justify-between gap-3">
+      <!-- Embedded Owner Earnings & MOS Calculator Card with Green SVG Area Chart -->
+      <div id="home-calc-card" class="card p-4 space-y-4">
+        <div class="flex items-start justify-between">
           <div>
-            <h1 class="text-[20px] font-bold tracking-tight text-[#1C1C1E]" id="header-company-title">New Company</h1>
-            <p class="text-[13px] text-[#8E8E93]">Pre-buy scorecard &amp; margin of safety gate</p>
+            <div class="flex items-center gap-2">
+              <span id="calc-ticker" class="text-[15px] font-extrabold text-[#141414]">JD</span>
+              <span id="calc-mos-badge" class="px-2 py-0.5 rounded-full text-[11px] font-bold tnum bg-[#C5F3C5] text-[#1E6B2E]">+37% MOS</span>
+            </div>
+            <div id="calc-price-line" class="text-[28px] font-extrabold tnum leading-tight text-[#141414] mt-0.5">$36.50</div>
+            <div id="calc-sub-line" class="text-[11.5px] text-[#7C7C77] tnum font-medium">Intrinsic Value: $58.00 · Owner Earnings: $4.3B</div>
           </div>
-          <div id="mos-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[13px] font-semibold tnum bg-[#F2F2F7] text-[#8E8E93]">
-            MoS —
-          </div>
+          <span class="px-3 py-1 rounded-full bg-[#F7F7F5] border border-[#ECECE7] text-[11px] font-semibold text-[#141414]">Valuation</span>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3.5">
-          <div class="sm:col-span-3">
-            <label class="block text-[12px] font-medium text-[#8E8E93] mb-1.5 ml-1">Ticker</label>
-            <input id="inp-ticker" type="text" placeholder="JD" class="apple-input tnum uppercase font-semibold" />
-          </div>
-          <div class="sm:col-span-9">
-            <label class="block text-[12px] font-medium text-[#8E8E93] mb-1.5 ml-1">Company Name</label>
-            <input id="inp-name" type="text" placeholder="JD.com, Inc." class="apple-input" />
-          </div>
-          <div class="sm:col-span-6">
-            <label class="block text-[12px] font-medium text-[#8E8E93] mb-1.5 ml-1">Current Price ($)</label>
-            <input id="inp-price" type="number" step="0.01" placeholder="0.00" oninput="updateLiveMargin()" class="apple-input tnum" />
-          </div>
-          <div class="sm:col-span-6">
-            <label class="block text-[12px] font-medium text-[#8E8E93] mb-1.5 ml-1">Estimated Intrinsic Value ($)</label>
-            <input id="inp-intrinsic" type="number" step="0.01" placeholder="0.00" oninput="updateLiveMargin()" class="apple-input tnum" />
-          </div>
+        <!-- Smooth Green SVG Area Chart with Black Floating Tooltip Pill -->
+        <div class="relative pt-1">
+          <svg id="home-area-svg" viewBox="0 0 360 112" class="w-full h-[112px] overflow-visible"></svg>
         </div>
 
-        <div class="space-y-3.5 pt-1">
+        <!-- Calculator Inputs -->
+        <div class="grid grid-cols-2 gap-2.5 pt-1 border-t border-[#ECECE7]">
           <div>
-            <label class="block text-[12px] font-medium text-[#8E8E93] mb-1.5 ml-1">2-Sentence Business Explanation</label>
-            <textarea id="inp-thesis" rows="2" placeholder="What does it sell, how does it make money, and why is its moat durable?" class="apple-input resize-y"></textarea>
+            <label class="block text-[10px] font-bold uppercase tracking-wider text-[#7C7C77] mb-1">Current Price ($)</label>
+            <input id="in-price" type="number" step="0.01" oninput="updatePriceField('price', this.value)" class="fin-input tnum font-semibold" />
           </div>
           <div>
-            <label class="block text-[12px] font-medium text-[#FF3B30] mb-1.5 ml-1">#1 Thesis-Breaker</label>
-            <textarea id="inp-breaker" rows="2" placeholder="What specific event or metric would force you to sell?" class="apple-input resize-y"></textarea>
+            <label class="block text-[10px] font-bold uppercase tracking-wider text-[#7C7C77] mb-1">Intrinsic Value ($)</label>
+            <input id="in-intrinsic" type="number" step="0.01" oninput="updatePriceField('intrinsic', this.value)" class="fin-input tnum font-semibold" />
+          </div>
+        </div>
+
+        <div class="pt-1 border-t border-[#ECECE7] space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-[12px] font-bold text-[#141414]">Owner Earnings Calculator ($B)</span>
+            <span id="oe-result-pill" class="text-[12px] font-extrabold tnum text-[#1E6B2E] bg-[#C5F3C5] px-2.5 py-0.5 rounded-full">$4.3B</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-[10px] font-semibold text-[#7C7C77] mb-0.5">Net Income</label>
+              <input id="in-oe-ni" type="number" step="0.1" oninput="updateOEField('ni', this.value)" class="fin-input tnum" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-semibold text-[#7C7C77] mb-0.5">+ D&amp;A</label>
+              <input id="in-oe-da" type="number" step="0.1" oninput="updateOEField('da', this.value)" class="fin-input tnum" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-semibold text-[#7C7C77] mb-0.5">− Maint. CapEx</label>
+              <input id="in-oe-capex" type="number" step="0.1" oninput="updateOEField('capex', this.value)" class="fin-input tnum" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-semibold text-[#7C7C77] mb-0.5">± Working Cap</label>
+              <input id="in-oe-wc" type="number" step="0.1" oninput="updateOEField('wc', this.value)" class="fin-input tnum" />
+            </div>
           </div>
         </div>
       </div>
 
-      <!-- Two-Column Desktop Split: Owner Earnings + Weighted Scorecard -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+      <!-- Pre-Buy Checklist Rows -->
+      <div class="space-y-2.5">
+        <div class="flex items-center justify-between px-0.5">
+          <h2 class="text-[16px] font-bold text-[#141414]">Pre-Buy Checklist</h2>
+          <span id="cl-progress-label" class="text-[12px] font-bold tnum px-2.5 py-0.5 rounded-full bg-[#C5F3C5] text-[#1E6B2E]">9 / 11 Done</span>
+        </div>
+        <div id="cl-container" class="space-y-3"></div>
+      </div>
 
-        <!-- Owner Earnings Calculator Card -->
-        <div class="apple-card p-5 sm:p-6 flex flex-col justify-between space-y-4">
+      <!-- Weighted Quality Sliders -->
+      <div class="card p-4 space-y-4">
+        <div class="flex items-center justify-between">
           <div>
-            <div class="flex items-center justify-between mb-1">
-              <h2 class="text-[16px] font-semibold text-[#1C1C1E]">Owner Earnings</h2>
-              <button type="button" onclick="toggleInfo('info-oe')" aria-label="Owner earnings formula info" class="w-5 h-5 rounded-full border border-[#C7C7CC] text-[#8E8E93] text-[11px] font-semibold flex items-center justify-center hover:border-[#007AFF] hover:text-[#007AFF] transition-colors">i</button>
-            </div>
-            <p class="text-[12px] text-[#8E8E93]">True cash available to owners (use matching units, e.g. $B)</p>
-
-            <div id="info-oe" class="info-panel mt-2">
-              <div>
-                <div class="bg-[#007AFF]/8 text-[#1C1C1E] rounded-xl px-3.5 py-2.5 text-[12px] leading-relaxed">
-                  <strong>Formula:</strong> Net Income + D&amp;A &minus; Maintenance CapEx &plusmn; Working Capital Change. If Owner Earnings sits well below Net Income, accounting profits may overstate real cash.
-                </div>
-              </div>
-            </div>
-
-            <div class="grid grid-cols-2 gap-3 mt-4">
-              <div>
-                <label class="block text-[11px] font-medium text-[#8E8E93] mb-1 ml-1">Net Income (+)</label>
-                <input id="oe-ni" type="number" step="0.1" placeholder="0.0" oninput="updateOwnerEarnings()" class="apple-input tnum" />
-              </div>
-              <div>
-                <label class="block text-[11px] font-medium text-[#8E8E93] mb-1 ml-1">D&amp;A (+)</label>
-                <input id="oe-da" type="number" step="0.1" placeholder="0.0" oninput="updateOwnerEarnings()" class="apple-input tnum" />
-              </div>
-              <div>
-                <label class="block text-[11px] font-medium text-[#8E8E93] mb-1 ml-1">Maint. CapEx (&minus;)</label>
-                <input id="oe-capex" type="number" step="0.1" placeholder="0.0" oninput="updateOwnerEarnings()" class="apple-input tnum" />
-              </div>
-              <div>
-                <label class="block text-[11px] font-medium text-[#8E8E93] mb-1 ml-1">Working Cap (&plusmn;)</label>
-                <input id="oe-wc" type="number" step="0.1" placeholder="0.0" oninput="updateOwnerEarnings()" class="apple-input tnum" />
-              </div>
-            </div>
+            <div class="text-[15px] font-bold text-[#141414]">Weighted Quality Score</div>
+            <div class="text-[11.5px] text-[#7C7C77]">Moat 30% · Cash 25% · Val 25% · BS 20%</div>
           </div>
-
-          <div class="apple-inner px-4 py-3 flex items-center justify-between">
-            <div>
-              <div class="text-[12px] font-medium text-[#8E8E93]">Computed Owner Earnings</div>
-              <div id="oe-compare" class="text-[11px] text-[#8E8E93]">vs. Net Income</div>
-            </div>
-            <div id="oe-output" class="text-[22px] font-bold tnum text-[#34C759]">0.00</div>
+          <div class="text-right">
+            <span id="sl-total" class="text-[28px] font-extrabold tnum leading-none text-[#141414]">81</span>
+            <span class="text-[12px] font-semibold text-[#7C7C77]">/100</span>
           </div>
         </div>
-
-        <!-- Weighted Quality Scorecard Card -->
-        <div class="apple-card p-5 sm:p-6 space-y-4">
-          <div class="flex items-start justify-between">
-            <div>
-              <h2 class="text-[16px] font-semibold text-[#1C1C1E]">Weighted Scorecard</h2>
-              <p class="text-[12px] text-[#8E8E93]">Rate each pillar from 1 to 10</p>
+        <div class="space-y-3">
+          <div>
+            <div class="flex justify-between text-[12px] mb-1.5">
+              <span class="font-semibold text-[#141414]">Moat &amp; Durability <span class="text-[#7C7C77] font-medium">(30%)</span></span>
+              <span id="sl-lbl-moat" class="font-bold tnum">75</span>
             </div>
-            <div class="text-right">
-              <div class="text-[24px] font-bold leading-none tnum text-[#007AFF]"><span id="weighted-total">5.0</span><span class="text-[13px] font-medium text-[#8E8E93]"> /10</span></div>
-            </div>
+            <input id="sl-moat" type="range" min="10" max="100" step="5" oninput="updateSliders()" class="fintech-slider" />
           </div>
-
-          <div class="space-y-4 pt-1">
-            <div>
-              <div class="flex justify-between text-[13px] mb-1.5">
-                <span class="font-medium text-[#1C1C1E]">Moat &amp; Business Quality <span class="text-[#8E8E93] font-normal">30%</span></span>
-                <span id="val-moat" class="tnum font-semibold text-[#1C1C1E]">5.0</span>
-              </div>
-              <input id="sl-moat" type="range" min="1" max="10" step="0.5" value="5" oninput="updateSliders()" class="apple-slider" />
+          <div>
+            <div class="flex justify-between text-[12px] mb-1.5">
+              <span class="font-semibold text-[#141414]">Cash &amp; Owner Earnings <span class="text-[#7C7C77] font-medium">(25%)</span></span>
+              <span id="sl-lbl-cash" class="font-bold tnum">80</span>
             </div>
-
-            <div>
-              <div class="flex justify-between text-[13px] mb-1.5">
-                <span class="font-medium text-[#1C1C1E]">Cash &amp; Owner Earnings <span class="text-[#8E8E93] font-normal">25%</span></span>
-                <span id="val-cash" class="tnum font-semibold text-[#1C1C1E]">5.0</span>
-              </div>
-              <input id="sl-cash" type="range" min="1" max="10" step="0.5" value="5" oninput="updateSliders()" class="apple-slider" />
+            <input id="sl-cash" type="range" min="10" max="100" step="5" oninput="updateSliders()" class="fintech-slider" />
+          </div>
+          <div>
+            <div class="flex justify-between text-[12px] mb-1.5">
+              <span class="font-semibold text-[#141414]">Valuation / MOS <span class="text-[#7C7C77] font-medium">(25%)</span></span>
+              <span id="sl-lbl-valuation" class="font-bold tnum">90</span>
             </div>
-
-            <div>
-              <div class="flex justify-between text-[13px] mb-1.5">
-                <span class="font-medium text-[#1C1C1E]">Valuation / Margin of Safety <span class="text-[#8E8E93] font-normal">25%</span></span>
-                <span id="val-valuation" class="tnum font-semibold text-[#1C1C1E]">5.0</span>
-              </div>
-              <input id="sl-valuation" type="range" min="1" max="10" step="0.5" value="5" oninput="updateSliders()" class="apple-slider" />
+            <input id="sl-valuation" type="range" min="10" max="100" step="5" oninput="updateSliders()" class="fintech-slider" />
+          </div>
+          <div>
+            <div class="flex justify-between text-[12px] mb-1.5">
+              <span class="font-semibold text-[#141414]">Balance Sheet &amp; Mgmt <span class="text-[#7C7C77] font-medium">(20%)</span></span>
+              <span id="sl-lbl-balance" class="font-bold tnum">80</span>
             </div>
-
-            <div>
-              <div class="flex justify-between text-[13px] mb-1.5">
-                <span class="font-medium text-[#1C1C1E]">Balance Sheet &amp; Management <span class="text-[#8E8E93] font-normal">20%</span></span>
-                <span id="val-balance" class="tnum font-semibold text-[#1C1C1E]">5.0</span>
-              </div>
-              <input id="sl-balance" type="range" min="1" max="10" step="0.5" value="5" oninput="updateSliders()" class="apple-slider" />
-            </div>
+            <input id="sl-balance" type="range" min="10" max="100" step="5" oninput="updateSliders()" class="fintech-slider" />
           </div>
         </div>
-      </div>
-
-      <!-- Pre-Buy Checklist Header -->
-      <div class="flex items-center justify-between px-1 pt-2">
-        <h2 class="text-[18px] font-bold tracking-tight text-[#1C1C1E]">Pre-Buy Checklist</h2>
-        <span id="checklist-progress" class="text-[13px] font-semibold tnum text-[#007AFF]">0 of 11 completed</span>
-      </div>
-
-      <!-- 4 Inset Checklist Groups -->
-      <div id="checklist-container" class="space-y-4">
-        <!-- Populated by JS -->
-      </div>
-
-      <!-- Action Row -->
-      <div class="flex flex-col-reverse sm:flex-row items-center justify-between gap-3 pt-2">
-        <button id="btn-delete-company" onclick="deleteCurrentCompany()" class="text-[14px] font-medium text-[#FF3B30] px-4 py-2 rounded-full hover:bg-[#FF3B30]/10 transition-colors">
-          Delete Company
-        </button>
-        <button onclick="saveCompany()" class="w-full sm:w-auto bg-[#007AFF] hover:bg-[#0066D6] text-white text-[15px] font-semibold px-7 py-2.5 rounded-full shadow-sm transition-all active:scale-[0.98]">
-          Save Company
-        </button>
       </div>
     </section>
 
-    <!-- =======================================
+    <!-- =================================================== -->
+    <!-- TAB 2: ARENA / STATISTICS                           -->
+    <!-- =================================================== -->
+    <section id="tab-arena" class="hidden px-4 pt-5 space-y-4">
+      <!-- Header -->
+      <div class="flex items-center justify-between">
+        <button type="button" onclick="switchTab('home')" class="icon-circle" aria-label="Back">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        </button>
+        <h1 class="text-[16px] font-bold text-[#141414]">Head-to-Head Arena</h1>
+        <button type="button" onclick="openBackupModal()" class="icon-circle" aria-label="Menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="5" cy="12" r="1.5"></circle><circle cx="12" cy="12" r="1.5"></circle><circle cx="19" cy="12" r="1.5"></circle></svg>
+        </button>
+      </div>
+
+      <!-- Selectors -->
+      <div class="grid grid-cols-2 gap-2.5">
+        <select id="arena-sel-a" onchange="renderArena()" class="fin-select tnum"></select>
+        <select id="arena-sel-b" onchange="renderArena()" class="fin-select tnum"></select>
+      </div>
+
+      <!-- Comparison Chart Card -->
+      <div class="card p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <div class="text-[11px] font-semibold text-[#7C7C77] uppercase tracking-wider">Comparison Curve</div>
+            <div id="arena-chart-title" class="text-[20px] font-extrabold tnum text-[#141414]">JD vs AAPL</div>
+          </div>
+          <span id="arena-metric-badge" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#C5F3C5] text-[#1E6B2E]">Score</span>
+        </div>
+        <svg id="arena-svg" viewBox="0 0 360 120" class="w-full h-[120px] overflow-visible"></svg>
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-1">
+          <button type="button" data-am="SCORE" onclick="setArenaMetric('SCORE')" class="am-pill filter-pill active !py-1.5 !px-3.5 !text-[12px]">Score</button>
+          <button type="button" data-am="MOS" onclick="setArenaMetric('MOS')" class="am-pill filter-pill !py-1.5 !px-3.5 !text-[12px]">MOS %</button>
+          <button type="button" data-am="MOAT" onclick="setArenaMetric('MOAT')" class="am-pill filter-pill !py-1.5 !px-3.5 !text-[12px]">Moat</button>
+          <button type="button" data-am="1M" onclick="setArenaMetric('1M')" class="am-pill filter-pill !py-1.5 !px-3.5 !text-[12px]">ELO</button>
+        </div>
+      </div>
+
+      <!-- Side-by-Side Pastel Cards -->
+      <div id="arena-cards" class="grid grid-cols-2 gap-3"></div>
+
+      <!-- Dual Pill CTA -->
+      <div class="grid grid-cols-2 gap-2.5 pt-1">
+        <button type="button" onclick="passMatchup()" class="btn-outline py-3.5 text-[14px]">Pass</button>
+        <button type="button" onclick="declareWinner()" class="btn-black py-3.5 text-[14px]" id="btn-declare">Declare Winner</button>
+      </div>
+
+      <!-- Forced-Ranking Leaderboard -->
+      <div class="space-y-2.5 pt-1">
+        <div class="flex items-center justify-between px-0.5">
+          <h2 class="text-[15px] font-bold text-[#141414]">Forced-Ranking Leaderboard</h2>
+          <span class="text-[11px] font-semibold text-[#7C7C77]">BY ELO</span>
+        </div>
+        <div id="arena-leaderboard" class="space-y-2"></div>
+      </div>
+    </section>
+
+    <!-- =================================================== -->
+    <!-- TAB 3: LOG / TRANSACTION HISTORY                    -->
+    <!-- =================================================== -->
+    <section id="tab-log" class="hidden px-4 pt-5 space-y-4">
+      <div>
+        <h1 class="text-[28px] font-extrabold tracking-tight leading-tight text-[#141414]">Decision Log</h1>
+        <p class="text-[12.5px] text-[#7C7C77] mt-0.5">Every Buy, Hold, Pass, and Arena call</p>
+      </div>
+
+      <!-- Search Pill Bar -->
+      <div class="relative">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7C7C77" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="absolute left-3.5 top-1/2 -translate-y-1/2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input id="log-search" type="text" oninput="renderLogs()" placeholder="Search ticker or note..." class="w-full bg-white border border-[#ECECE7] rounded-full pl-10 pr-4 py-3 text-[13.5px] outline-none focus:border-[#141414]" />
+      </div>
+
+      <!-- Quick Log Button -->
+      <button type="button" onclick="openLogModal()" class="btn-black w-full py-3 text-[13px]">+ Log New Decision</button>
+
+      <!-- Grouped Chronological List -->
+      <div id="log-list" class="space-y-4"></div>
+    </section>
+
+    <!-- Fixed Bottom Navigation Bar with Raised Center + Button -->
+    <nav class="bottom-nav" aria-label="Primary Navigation">
+      <button type="button" data-nav="home" onclick="switchTab('home')" class="nav-item active">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1z"></path></svg>
+        <span>Home</span>
+      </button>
+      <button type="button" data-nav="arena" onclick="switchTab('arena')" class="nav-item">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20V10"></path><path d="M12 20V4"></path><path d="M6 20v-6"></path></svg>
+        <span>Arena</span>
+      </button>
+      <div>
+        <button type="button" onclick="openStockModal('new')" class="fab-center" aria-label="Add Stock">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+        </button>
+      </div>
+      <button type="button" data-nav="log" onclick="switchTab('log')" class="nav-item">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="8" y1="13" x2="16" y2="13"></line><line x1="8" y1="17" x2="13" y2="17"></line></svg>
+        <span>Log</span>
+      </button>
+      <button type="button" onclick="openBackupModal()" class="nav-item">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+        <span>Backup</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Add / Edit Stock Modal -->
+  <div id="stock-modal" class="modal-backdrop" onclick="if(event.target===this) closeModal('stock-modal')">
+    <div class="modal-sheet space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 id="stock-modal-title" class="text-[17px] font-bold text-[#141414]">Add New Stock</h3>
+        <button type="button" onclick="closeModal('stock-modal')" class="w-8 h-8 rounded-full bg-[#F7F7F5] text-[#141414] flex items-center justify-center font-bold">✕</button>
+      </div>
+      <div class="space-y-3">
+        <div class="grid grid-cols-3 gap-2.5">
+          <div>
+            <label class="block text-[10px] font-bold uppercase text-[#7C7C77] mb-1">Ticker</label>
+            <input id="m-ticker" type="text" placeholder="MSFT" class="fin-input uppercase font-bold" />
+          </div>
+          <div class="col-span-2">
+            <label class="block text-[10px] font-bold uppercase text-[#7C7C77] mb-1">Company Name</label>
+            <input id="m-name" type="text" placeholder="Microsoft Corp." class="fin-input" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-[10px] font-bold uppercase text-[#7C7C77] mb-1">Price ($)</label>
+            <input id="m-price" type="number" step="0.01" class="fin-input tnum" />
+          </div>
+          <div>
+            <label class="block text-[10px] font-bold uppercase text-[#7C7C77] mb-1">Intrinsic Value ($)</label>
+            <input id="m-intrinsic" type="number" step="0.01" class="fin-input tnum" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-[10px] font-bold uppercase text-[#7C7C77] mb-1">2-Sentence Thesis</label>
+          <textarea id="m-thesis" rows="2" class="fin-input resize-none" placeholder="How does it make money?"></textarea>
+        </div>
+        <div>
+          <label class="block text-[10px] font-bold uppercase text-[#B42318] mb-1">#1 Thesis-Breaker</label>
+          <textarea id="m-breaker" rows="2" class="fin-input resize-none" placeholder="What forces you to sell?"></textarea>
+        </div>
+      </div>
+      <div class="flex gap-2">
+        <button id="m-delete-btn" type="button" onclick="deleteActiveStock()" class="hidden px-4 py-3 rounded-full bg-[#FDE2E1] text-[#B42318] text-[13px] font-bold">Delete</button>
+        <button type="button" onclick="saveStockModal()" class="btn-black flex-1 py-3 text-[13.5px]">Save Stock</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Log Decision Modal -->
+  <div id="log-modal" class="modal-backdrop" onclick="if(event.target===this) closeModal('log-modal')">
+    <div class="modal-sheet space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-[17px] font-bold text-[#141414]">Log Decision</h3>
+        <button type="button" onclick="closeModal('log-modal')" class="w-8 h-8 rounded-full bg-[#F7F7F5] text-[#141414] flex items-center justify-center font-bold">✕</button>
+      </div>
+      <div class="flex gap-2">
+        <button type="button" data-la="BUY" onclick="setLogAction('BUY')" class="la-btn flex-1 py-2 rounded-full text-[12px] font-bold bg-[#C5F3C5] text-[#1E6B2E]">BUY</button>
+        <button type="button" data-la="HOLD" onclick="setLogAction('HOLD')" class="la-btn flex-1 py-2 rounded-full text-[12px] font-bold bg-[#F7F7F5] text-[#555550]">HOLD</button>
+        <button type="button" data-la="PASS" onclick="setLogAction('PASS')" class="la-btn flex-1 py-2 rounded-full text-[12px] font-bold bg-[#F7F7F5] text-[#555550]">PASS</button>
+      </div>
+      <div class="grid grid-cols-2 gap-2.5">
+        <div>
+          <label class="block text-[10px] font-bold uppercase text-[#7C7C77] mb-1">Ticker</label>
+          <input id="l-ticker" type="text" placeholder="JD" class="fin-input uppercase font-bold" />
+        </div>
+        <div>
+          <label class="block text-[10px] font-bold uppercase text-[#7C7C77] mb-1">Price ($)</label>
+          <input id="l-price" type="number" step="0.01" placeholder="36.50" class="fin-input tnum" />
+        </div>
+      </div>
+      <div>
+        <label class="block text-[10px] font-bold uppercase text-[#7C7C77] mb-1">Reasoning / Thesis-Breaker</label>
+        <textarea id="l-note" rows="3" class="fin-input resize-none" placeholder="Why BUY, HOLD, or PASS?"></textarea>
+      </div>
+      <button type="button" onclick="saveManualLog()" class="btn-black w-full py-3 text-[13.5px]">Save Entry</button>
+    </div>
+  </div>
+
+  <!-- Export / Import Backup Modal -->
+  <div id="backup-modal" class="modal-backdrop" onclick="if(event.target===this) closeModal('backup-modal')">
+    <div class="modal-sheet space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-[17px] font-bold text-[#141414]">Backup &amp; Restore</h3>
+        <button type="button" onclick="closeModal('backup-modal')" class="w-8 h-8 rounded-full bg-[#F7F7F5] text-[#141414] flex items-center justify-center font-bold">✕</button>
+      </div>
+      <p class="text-[12.5px] text-[#7C7C77] leading-relaxed">
+        All ThesisGate data stays saved privately in your browser's <span class="font-semibold text-[#141414]">localStorage</span>. Export a JSON snapshot anytime so you never lose your work.
+      </p>
+      <button type="button" onclick="exportBackup()" class="btn-black w-full py-3 text-[13px]">Export JSON Backup</button>
+      <div class="space-y-2">
+        <label class="block text-[10px] font-bold uppercase text-[#7C7C77]">Paste JSON to Import</label>
+        <textarea id="import-json" rows="3" class="fin-input text-[11px]" placeholder='{"companies":[...],"logs":[...]}'></textarea>
+        <button type="button" onclick="importBackup()" class="btn-outline w-full py-2.5 text-[12.5px]">Restore JSON</button>
+      </div>
+      <button type="button" onclick="resetSeed()" class="w-full py-1.5 text-[11.5px] font-semibold text-[#B42318]">Reset to default AAPL &amp; JD</button>
+    </div>
+  </div>
+
+  <script>
+    const STORE_COMPANIES = 'thesisgate_pastel_companies_v1';
+    const STORE_LOGS = 'thesisgate_pastel_logs_v1';
+
+    const CHECKLIST_DEF = [
+      { id: 'c1', cat: '1. The Business', title: 'Explain business in 2 sentences', info: 'If you cannot explain how the company makes money in two plain sentences, skip it.' },
+      { id: 'c2', cat: '1. The Business', title: 'Identified durable moat vs. top 2 peers', info: 'Look for switching costs, network effects, cost leadership, or scarce distribution.' },
+      { id: 'c3', cat: '2. The Numbers', title: '3–5 year consistent revenue & profit growth', info: 'Separate organic growth from growth bought through dilutive acquisitions.' },
+      { id: 'c4', cat: '2. The Numbers', title: 'Free cash flow tracks reported net income', info: 'Persistent gaps between Net Income and FCF can reveal aggressive accounting.' },
+      { id: 'c5', cat: '2. The Numbers', title: 'Manageable debt & healthy balance sheet', info: 'Compare net debt against annual Owner Earnings to stress-test a downturn.' },
+      { id: 'c6', cat: '2. The Numbers', title: 'Calculated Owner Earnings', info: 'Buffett’s formula: Net Income + D&A − Maintenance CapEx ± Working Capital.' },
+      { id: 'c7', cat: '3. Price & Margin of Safety', title: 'Checked growth priced into valuation', info: 'Reverse-engineer what growth rate today’s P/E or P/FCF multiple already assumes.' },
+      { id: 'c8', cat: '3. Price & Margin of Safety', title: 'Estimated Intrinsic Value & Margin of Safety', info: 'Target a 25%–30%+ discount to conservative intrinsic value before buying.' },
+      { id: 'c9', cat: '3. Price & Margin of Safety', title: 'Checked upcoming earnings date', info: 'Know when the next report drops so you are not buying blindly into volatility.' },
+      { id: 'c10', cat: '4. Risks & Portfolio Fit', title: 'Wrote down #1 thesis-breaker', info: 'Pre-commit to the single metric or event that would force you to sell.' },
+      { id: 'c11', cat: '4. Risks & Portfolio Fit', title: 'Checked overlap & position size limit', info: 'Avoid unintentional concentration across correlated stocks or ETFs.' }
+    ];
+
+    const SEED_COMPANIES = [
+      {
+        id: 'jd-1',
+        ticker: 'JD',
+        name: 'JD.com, Inc.',
+        price: 36.50,
+        intrinsic: 58.00,
+        thesis: 'Direct-retail e-commerce leader with proprietary nationwide logistics across China. Generates cash from retail scale and third-party fulfillment.',
+        breaker: 'Core retail operating margin falling below 2% for 3 straight quarters.',
+        oe: { ni: 4.5, da: 1.2, capex: 1.8, wc: 0.4 },
+        scores: { moat: 75, cash: 80, valuation: 90, balance: 80 },
+        checklist: { c1: true, c2: true, c3: true, c4: true, c5: true, c6: true, c7: true, c8: true, c9: false, c10: true, c11: false },
+        wins: 1,
+        losses: 0,
+        elo: 1516
+      },
+      {
+        id: 'aapl-1',
+        ticker: 'AAPL',
+        name: 'Apple Inc.',
+        price: 224.00,
+        intrinsic: 205.00,
+        thesis: 'Global hardware ecosystem monetized by high-margin Services, sticky iOS switching costs, and aggressive share buybacks.',
+        breaker: 'iPhone installed base growth turning negative or App Store take-rate forced under 15%.',
+        oe: { ni: 93.7, da: 11.4, capex: 9.4, wc: 2.7 },
+        scores: { moat: 95, cash: 95, valuation: 55, balance: 90 },
+        checklist: { c1: true, c2: true, c3: true, c4: true, c5: true, c6: true, c7: true, c8: false, c9: true, c10: true, c11: true },
+        wins: 0,
+        losses: 1,
+        elo: 1484
+      }
+    ];
+
+    const SEED_LOGS = [
+      {
+        id: 'log-seed-1',
+        date: new Date(Date.now() - 86400000 * 1).toISOString(),
+        action: 'BUY',
+        ticker: 'JD',
+        name: 'JD.com, Inc.',
+        price: 36.50,
+        mos: 37,
+        note: 'Deep 37% Margin of Safety with strong logistics moat and positive Owner Earnings.'
+      },
+      {
+        id: 'log-seed-2',
+        date: new Date(Date.now() - 86400000 * 3).toISOString(),
+        action: 'HOLD',
+        ticker: 'AAPL',
+        name: 'Apple Inc.',
+        price: 224.00,
+        mos: -9,
+        note: 'World-class business quality (95 moat), waiting for a pullback into Margin of Safety.'
+      }
+    ];
+
+    let companies = [];
+    let logs = [];
+    let activeId = null;
+    let homeFilter = 'all';
+    let expandedInfo = {};
+    let arenaMetric = 'SCORE';
+    let selectedWinnerId = null;
+    let stockModalMode = 'new';
+    let logAction = 'BUY';
+
+    function loadState() {
+      try {
+        const c = localStorage.getItem(STORE_COMPANIES);
+        const l = localStorage.getItem(STORE_LOGS);
+        companies = c ? JSON.parse(c) : JSON.parse(JSON.stringify(SEED_COMPANIES));
+        logs = l ? JSON.parse(l) : JSON.parse(JSON.stringify(SEED_LOGS));
+      } catch {
+        companies = JSON.parse(JSON.stringify(SEED_COMPANIES));
+        logs = JSON.parse(JSON.stringify(SEED_LOGS));
+      }
+      if (!activeId && companies.length) activeId = companies[0].id;
+    }
+
+    function saveState() {
+      localStorage.setItem(STORE_COMPANIES, JSON.stringify(companies));
+      localStorage.setItem(STORE_LOGS, JSON.stringify(logs));
+    }
+
+    function getActive() {
+      return companies.find(c => c.id === activeId) || companies[0] || null;
+    }
+
+    function calcOE(oe) {
+      if (!oe) return 0;
+      return (Number(oe.ni) || 0) + (Number(oe.da) || 0) - (Number(oe.capex) || 0) + (Number(oe.wc) || 0);
+    }
+
+    function calcMoS(price, iv) {
+      const p = Number(price), v = Number(iv);
+      if (!p || !v || v <= 0) return 0;
+      return Math.round(((v - p) / v) * 100);
+    }
+
+    function calcWeighted(s) {
+      if (!s) return 50;
+      return Math.round(
+        (Number(s.moat) * 0.30) +
+        (Number(s.cash) * 0.25) +
+        (Number(s.valuation) * 0.25) +
+        (Number(s.balance) * 0.20)
+      );
+    }
+
+    function checksDone(c) {
+      return CHECKLIST_DEF.filter(i => c.checklist && c.checklist[i.id]).length;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      document.getElementById('toast-text').textContent = msg;
+      el.classList.remove('opacity-0', '-translate-y-2');
+      el.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(window._tt);
+      window._tt = setTimeout(() => {
+        el.classList.add('opacity-0', '-translate-y-2');
+        el.classList.remove('opacity-100', 'translate-y-0');
+      }, 2100);
+    }
+
+    function switchTab(tab) {
+      ['home', 'arena', 'log'].forEach(t => {
+        document.getElementById('tab-' + t).classList.toggle('hidden', t !== tab);
+      });
+      document.querySelectorAll('.nav-item[data-nav]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.nav === tab);
+      });
+      if (tab === 'home') renderHome();
+      if (tab === 'arena') {
+        populateArenaSelects();
+        renderArena();
+      }
+      if (tab === 'log') renderLogs();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* ================= HOME TAB ================= */
+    function setHomeFilter(f) {
+      homeFilter = f;
+      document.querySelectorAll('.filter-pill[data-filter]').forEach(p => {
+        p.classList.toggle('active', p.dataset.filter === f);
+      });
+      renderHome();
+    }
+
+    function renderHome() {
+      const c = getActive();
+      if (!c) return;
+      activeId = c.id;
+
+      // Filter carousel companies
+      let list = [...companies];
+      if (homeFilter === 'passed') list = companies.filter(x => calcMoS(x.price, x.intrinsic) >= 15);
+      if (homeFilter === 'watchlist') list = companies.filter(x => calcMoS(x.price, x.intrinsic) < 15);
+      if (!list.length) list = [...companies];
+
+      // Pastel Carousel with Organic Wavy Blob SVGs
+      const blobSVG = (color) => `
+        <svg viewBox="0 0 120 120" class="w-24 h-24 absolute -right-4 -top-4 opacity-45 pointer-events-none">
+          <path d="M47.5,-62.2C60.9,-53.5,70.7,-38.8,74.8,-22.9C78.9,-7,77.2,10.1,70.1,24.4C63,38.7,50.5,50.3,36.2,58.5C21.9,66.7,5.8,71.5,-10.2,70.8C-26.2,70.1,-42.1,63.9,-53.7,52.8C-65.3,41.7,-72.6,25.7,-73.7,9.2C-74.8,-7.3,-69.7,-24.3,-59.8,-36.8C-49.9,-49.3,-35.2,-57.3,-20.4,-65.1C-5.6,-72.9,9.3,-80.5,24.1,-77.5C38.9,-74.5,53.6,-60.9,47.5,-62.2Z" transform="translate(60 60)" fill="${color}"/>
+        </svg>`;
+
+      document.getElementById('home-carousel').innerHTML = list.map((item, idx) => {
+        const isMint = idx % 2 === 0;
+        const mos = calcMoS(item.price, item.intrinsic);
+        const isSel = item.id === activeId;
+        return `
+          <div onclick="selectActive('${item.id}')" class="min-w-[238px] snap-start rounded-[24px] p-4 cursor-pointer transition-all ${isMint ? 'pastel-mint' : 'pastel-lavender'} ${isSel ? 'ring-2 ring-[#141414] ring-offset-2 ring-offset-[#F7F7F5]' : ''}">
+            ${blobSVG(isMint ? '#9FE69F' : '#A992FA')}
+            <div class="relative z-10 space-y-3">
+              <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-full bg-white flex items-center justify-center font-extrabold text-[12px] text-[#141414] shadow-sm">${item.ticker.slice(0,2)}</div>
+                <div class="min-w-0">
+                  <div class="text-[14px] font-bold text-[#141414] truncate">${item.ticker}</div>
+                  <div class="text-[11px] text-[#141414]/70 truncate">${item.name}</div>
+                </div>
+              </div>
+              <div>
+                <div class="text-[22px] font-extrabold tnum leading-tight text-[#141414]">$${Number(item.price).toFixed(2)}</div>
+                <div class="flex items-center gap-1.5 mt-0.5">
+                  <span class="text-[11px] font-semibold tnum text-[#141414]/70">IV $${Number(item.intrinsic).toFixed(0)}</span>
+                  <span class="px-2 py-0.5 rounded-full bg-white/80 text-[10.5px] font-bold tnum text-[#141414]">${mos >= 0 ? '+' : ''}${mos}% MOS</span>
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-2 pt-0.5">
+                <button type="button" onclick="event.stopPropagation(); selectActive('${item.id}'); document.getElementById('cl-container').scrollIntoView({behavior:'smooth'});" class="btn-outline-soft py-2">Review</button>
+                <button type="button" onclick="event.stopPropagation(); selectActive('${item.id}'); switchTab('arena');" class="btn-black py-2 !text-[12.5px]">Arena</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Calculator Header & Inputs
+      const mos = calcMoS(c.price, c.intrinsic);
+      const oe = calcOE(c.oe);
+      document.getElementById('calc-ticker').textContent = c.ticker;
+      document.getElementById('calc-price-line').textContent = `$${Number(c.price).toFixed(2)}`;
+      document.getElementById('calc-sub-line').textContent = `Intrinsic Value: $${Number(c.intrinsic).toFixed(2)} · Owner Earnings: $${oe.toFixed(1)}B`;
+      const badge = document.getElementById('calc-mos-badge');
+      badge.textContent = `${mos >= 0 ? '+' : ''}${mos}% MOS`;
+      badge.className = `px-2 py-0.5 rounded-full text-[11px] font-bold tnum ${mos >= 0 ? 'bg-[#C5F3C5] text-[#1E6B2E]' : 'bg-[#FDE2E1] text-[#B42318]'}`;
+      document.getElementById('oe-result-pill').textContent = `$${oe.toFixed(1)}B`;
+
+      if (document.activeElement?.id !== 'in-price') document.getElementById('in-price').value = c.price ?? 0;
+      if (document.activeElement?.id !== 'in-intrinsic') document.getElementById('in-intrinsic').value = c.intrinsic ?? 0;
+      if (document.activeElement?.id !== 'in-oe-ni') document.getElementById('in-oe-ni').value = c.oe?.ni ?? 0;
+      if (document.activeElement?.id !== 'in-oe-da') document.getElementById('in-oe-da').value = c.oe?.da ?? 0;
+      if (document.activeElement?.id !== 'in-oe-capex') document.getElementById('in-oe-capex').value = c.oe?.capex ?? 0;
+      if (document.activeElement?.id !== 'in-oe-wc') document.getElementById('in-oe-wc').value = c.oe?.wc ?? 0;
+
+      // Render smooth green SVG area chart with black floating tooltip pill
+      renderHomeChart(c, mos);
+
+      // Checklist
+      const done = checksDone(c);
+      document.getElementById('cl-progress-label').textContent = `${done} / 11 Done`;
+      const cats = [...new Set(CHECKLIST_DEF.map(i => i.cat))];
+      document.getElementById('cl-container').innerHTML = cats.map(cat => {
+        const items = CHECKLIST_DEF.filter(i => i.cat === cat);
+        return `
+          <div class="space-y-1.5">
+            <div class="text-[11.5px] font-bold text-[#7C7C77] px-1 pt-1">${cat}</div>
+            ${items.map(item => {
+              const checked = !!(c.checklist && c.checklist[item.id]);
+              const open = !!expandedInfo[item.id];
+              return `
+                <div class="card px-3.5 py-3 cursor-pointer transition-all" onclick="toggleCheck('${item.id}')">
+                  <div class="flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3 min-w-0">
+                      <span class="w-6 h-6 rounded-full flex items-center justify-center shrink-0 transition-all ${checked ? 'bg-[#141414] text-white' : 'bg-[#F7F7F5] border border-[#D4D4CE] text-transparent'}">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                      </span>
+                      <span class="text-[13.5px] font-semibold leading-snug ${checked ? 'text-[#141414]' : 'text-[#444440]'}">${item.title}</span>
+                    </div>
+                    <button type="button" onclick="event.stopPropagation(); toggleInfo('${item.id}')" class="w-6 h-6 rounded-full bg-[#F7F7F5] border border-[#ECECE7] text-[#555550] text-[11px] font-bold shrink-0 flex items-center justify-center" aria-label="Info">i</button>
+                  </div>
+                  ${open ? `
+                    <div onclick="event.stopPropagation()" class="mt-2.5 pt-2.5 border-t border-[#ECECE7] text-[12px] text-[#555550] leading-relaxed">
+                      ${item.info}
+                    </div>
+                  ` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      }).join('');
+
+      // Sync sliders
+      ['moat', 'cash', 'valuation', 'balance'].forEach(k => {
+        const val = c.scores?.[k] ?? 50;
+        const sl = document.getElementById('sl-' + k);
+        sl.value = val;
+        document.getElementById('sl-lbl-' + k).textContent = val;
+        const pct = ((val - 10) / 90) * 100;
+        sl.style.background = `linear-gradient(to right, #141414 0%, #141414 ${pct}%, #E8E8E2 ${pct}%, #E8E8E2 100%)`;
+      });
+      document.getElementById('sl-total').textContent = calcWeighted(c.scores);
+    }
+
+    function renderHomeChart(c, mos) {
+      const iv = Math.max(Number(c.intrinsic) || 100, 1);
+      const p = Math.max(Number(c.price) || 80, 1);
+      const isGood = mos >= 0;
+      const stroke = isGood ? '#2F9E44' : '#B42318';
+      const fillTop = isGood ? '#8CE99A' : '#FFA8A8';
+      const dPath = isGood
+        ? 'M 0 76 C 45 64, 70 86, 120 62 C 165 40, 200 72, 245 48 C 285 28, 315 56, 360 36'
+        : 'M 0 42 C 50 56, 85 38, 130 62 C 175 82, 210 58, 250 72 C 295 86, 325 60, 360 76';
+      const areaPath = dPath + ' L 360 112 L 0 112 Z';
+      const dotX = 245;
+      const dotY = isGood ? 48 : 72;
+
+      document.getElementById('home-area-svg').innerHTML = `
+        <defs>
+          <linearGradient id="homeAreaGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="${fillTop}" stop-opacity="0.45"/>
+            <stop offset="100%" stop-color="${fillTop}" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <path d="${areaPath}" fill="url(#homeAreaGrad)" />
+        <path d="${dPath}" fill="none" stroke="${stroke}" stroke-width="2.5" stroke-linecap="round" />
+        <line x1="${dotX}" y1="${dotY}" x2="${dotX}" y2="112" stroke="#141414" stroke-opacity="0.18" stroke-dasharray="3 3" />
+        <circle cx="${dotX}" cy="${dotY}" r="5.5" fill="#FFFFFF" stroke="${stroke}" stroke-width="2.5" />
+        <g transform="translate(${dotX - 42}, ${Math.max(4, dotY - 40)})">
+          <rect width="84" height="30" rx="10" fill="#141414" />
+          <text x="42" y="13" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">$${p.toFixed(2)}</text>
+          <text x="42" y="24" text-anchor="middle" fill="${isGood ? '#8CE99A' : '#FFA8A8'}" font-size="8.5" font-weight="600" font-family="Plus Jakarta Sans, sans-serif">${mos >= 0 ? '↑' : '↓'} ${Math.abs(mos)}% MOS</text>
+        </g>
+        <text x="4" y="108" fill="#9A9A94" font-size="9" font-weight="600">Current</text>
+        <text x="356" y="108" text-anchor="end" fill="#9A9A94" font-size="9" font-weight="600">IV $${iv.toFixed(0)}</text>
+      `;
+    }
+
+    function selectActive(id) {
+      activeId = id;
+      renderHome();
+    }
+
+    function toggleCheck(id) {
+      const c = getActive();
+      if (!c) return;
+      c.checklist = c.checklist || {};
+      c.checklist[id] = !c.checklist[id];
+      saveState();
+      renderHome();
+    }
+
+    function toggleInfo(id) {
+      expandedInfo[id] = !expandedInfo[id];
+      renderHome();
+    }
+
+    function updatePriceField(field, val) {
+      const c = getActive();
+      if (!c) return;
+      c[field] = parseFloat(val) || 0;
+      saveState();
+      renderHome();
+    }
+
+    function updateOEField(field, val) {
+      const c = getActive();
+      if (!c) return;
+      c.oe = c.oe || {};
+      c.oe[field] = parseFloat(val) || 0;
+      saveState();
+      renderHome();
+    }
+
+    function updateSliders() {
+      const c = getActive();
+      if (!c) return;
+      c.scores = c.scores || {};
+      ['moat', 'cash', 'valuation', 'balance'].forEach(k => {
+        const sl = document.getElementById('sl-' + k);
+        const val = parseInt(sl.value, 10);
+        c.scores[k] = val;
+        document.getElementById('sl-lbl-' + k).textContent = val;
+        const pct = ((val - 10) / 90) * 100;
+        sl.style.background = `linear-gradient(to right, #141414 0%, #141414 ${pct}%, #E8E8E2 ${pct}%, #E8E8E2 100%)`;
+      });
+      document.getElementById('sl-total').textContent = calcWeighted(c.scores);
+      saveState();
+    }
+
+    /* ================= ARENA TAB ================= */
+    function populateArenaSelects() {
+      const selA = document.getElementById('arena-sel-a');
+      const selB = document.getElementById('arena-sel-b');
+      const opts = companies.map(c => `<option value="${c.id}">${c.ticker}</option>`).join('');
+      const pA = selA.value, pB = selB.value;
+      selA.innerHTML = opts;
+      selB.innerHTML = opts;
+      selA.value = companies.some(c => c.id === pA) ? pA : (companies[0]?.id || '');
+      selB.value = companies.some(c => c.id === pB) ? pB : (companies[1]?.id || companies[0]?.id || '');
+    }
+
+    function setArenaMetric(m) {
+      arenaMetric = m;
+      document.querySelectorAll('.am-pill').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.am === m);
+      });
+      renderArena();
+    }
+
+    function getMetricVal(c, m) {
+      if (m === 'SCORE') return calcWeighted(c.scores);
+      if (m === 'MOS') return calcMoS(c.price, c.intrinsic);
+      if (m === 'MOAT') return c.scores?.moat || 50;
+      if (m === '1M') return c.elo || 1500;
+      return 0;
+    }
+
+    function renderArena() {
+      const a = companies.find(c => c.id === document.getElementById('arena-sel-a').value);
+      const b = companies.find(c => c.id === document.getElementById('arena-sel-b').value);
+      if (!a || !b) return;
+
+      document.getElementById('arena-chart-title').textContent = `${a.ticker} vs ${b.ticker}`;
+      document.getElementById('arena-metric-badge').textContent = arenaMetric === '1M' ? 'ELO' : arenaMetric;
+
+      const vA = getMetricVal(a, arenaMetric);
+      const vB = getMetricVal(b, arenaMetric);
+      if (!selectedWinnerId || (selectedWinnerId !== a.id && selectedWinnerId !== b.id)) {
+        selectedWinnerId = vA >= vB ? a.id : b.id;
+      }
+
+      // Smooth green SVG comparison curve
+      const maxV = Math.max(Math.abs(vA), Math.abs(vB), 10);
+      const yA = 74 - (vA / maxV) * 44;
+      const yB = 74 - (vB / maxV) * 44;
+      document.getElementById('arena-svg').innerHTML = `
+        <defs>
+          <linearGradient id="arenaGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#C5F3C5" stop-opacity="0.7"/>
+            <stop offset="100%" stop-color="#C5F3C5" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <path d="M 12 ${yA} C 100 ${yA - 18}, 145 ${yB + 18}, 180 ${(yA + yB) / 2} C 215 ${yA - 16}, 260 ${yB + 12}, 348 ${yB} L 348 118 L 12 118 Z" fill="url(#arenaGrad)"/>
+        <path d="M 12 ${yA} C 100 ${yA - 18}, 145 ${yB + 18}, 180 ${(yA + yB) / 2} C 215 ${yA - 16}, 260 ${yB + 12}, 348 ${yB}" fill="none" stroke="#2F9E44" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="88" cy="${yA - 6}" r="5.5" fill="#141414" stroke="#FFFFFF" stroke-width="2.5"/>
+        <circle cx="272" cy="${yB + 4}" r="5.5" fill="#6F4BFF" stroke="#FFFFFF" stroke-width="2.5"/>
+        <rect x="50" y="${Math.max(2, yA - 36)}" width="76" height="22" rx="8" fill="#141414"/>
+        <text x="88" y="${Math.max(17, yA - 21)}" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="700">${a.ticker}: ${vA}</text>
+        <rect x="234" y="${Math.max(2, yB - 28)}" width="76" height="22" rx="8" fill="#C8B7FF"/>
+        <text x="272" y="${Math.max(17, yB - 13)}" text-anchor="middle" fill="#141414" font-size="9.5" font-weight="700">${b.ticker}: ${vB}</text>
+      `;
+
+      const cardHTML = (co, isMint) => {
+        const isSel = selectedWinnerId === co.id;
+        const mos = calcMoS(co.price, co.intrinsic);
+        const oe = calcOE(co.oe).toFixed(1);
+        const wScore = calcWeighted(co.scores);
+        return `
+          <div onclick="selectedWinnerId='${co.id}'; renderArena();" class="rounded-[22px] p-4 cursor-pointer transition-all ${isMint ? 'pastel-mint' : 'pastel-lavender'} ${isSel ? 'ring-2 ring-[#141414]' : 'opacity-85'}">
+            <div class="flex items-center justify-between mb-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-white text-[11px] font-extrabold text-[#141414]">${co.ticker}</span>
+              <span class="w-5 h-5 rounded-full flex items-center justify-center ${isSel ? 'bg-[#141414] text-white' : 'bg-white/60 text-transparent'}">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              </span>
+            </div>
+            <div class="text-[32px] font-extrabold tnum leading-none text-[#141414] my-1.5">${wScore}</div>
+            <div class="text-[10.5px] font-semibold text-[#141414]/70 mb-2">Weighted Score</div>
+            <div class="space-y-1 text-[11.5px] tnum pt-2 border-t border-[#141414]/15">
+              <div class="flex justify-between"><span>MOS</span><span class="font-bold">${mos >= 0 ? '+' : ''}${mos}%</span></div>
+              <div class="flex justify-between"><span>OE</span><span class="font-bold">$${oe}B</span></div>
+              <div class="flex justify-between"><span>ELO</span><span class="font-bold">${co.elo || 1500}</span></div>
+            </div>
+          </div>
+        `;
+      };
+
+      document.getElementById('arena-cards').innerHTML = cardHTML(a, true) + cardHTML(b, false);
+
+      const winnerObj = companies.find(c => c.id === selectedWinnerId) || a;
+      document.getElementById('btn-declare').textContent = `Winner: ${winnerObj.ticker}`;
+
+      // Leaderboard
+      const sorted = [...companies].sort((x, y) => (y.elo || 1500) - (x.elo || 1500));
+      document.getElementById('arena-leaderboard').innerHTML = sorted.map((co, idx) => `
+        <div class="card px-3.5 py-3 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <span class="w-6 text-[12.5px] font-extrabold tnum ${idx === 0 ? 'text-[#1E6B2E]' : 'text-[#7C7C77]'}">#${idx + 1}</span>
+            <div class="w-9 h-9 rounded-full ${idx % 2 === 0 ? 'bg-[#C5F3C5]' : 'bg-[#C8B7FF]'} flex items-center justify-center text-[11.5px] font-extrabold text-[#141414]">${co.ticker.slice(0,2)}</div>
+            <div>
+              <div class="text-[13.5px] font-bold text-[#141414]">${co.ticker}</div>
+              <div class="text-[11px] text-[#7C7C77] tnum">${co.wins || 0}W - ${co.losses || 0}L</div>
+            </div>
+          </div>
+          <div class="text-right">
+            <div class="text-[15px] font-extrabold tnum text-[#141414]">${co.elo || 1500}</div>
+            <div class="text-[10.5px] font-semibold text-[#7C7C77]">ELO</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function passMatchup() {
+      const a = companies.find(c => c.id === document.getElementById('arena-sel-a').value);
+      const b = companies.find(c => c.id === document.getElementById('arena-sel-b').value);
+      if (!a || !b) return;
+      logs.unshift({
+        id: 'log-' + Date.now(),
+        date: new Date().toISOString(),
+        action: 'PASS',
+        ticker: `${a.ticker}/${b.ticker}`,
+        name: 'Passed Arena Matchup',
+        price: a.price || 0,
+        mos: calcMoS(a.price, a.intrinsic),
+        note: `Passed on choosing between ${a.ticker} and ${b.ticker} at current valuations.`
+      });
+      saveState();
+      showToast('Matchup logged as PASS');
+    }
+
+    function declareWinner() {
+      const a = companies.find(c => c.id === document.getElementById('arena-sel-a').value);
+      const b = companies.find(c => c.id === document.getElementById('arena-sel-b').value);
+      if (!a || !b || a.id === b.id) {
+        showToast('Select 2 different stocks');
+        return;
+      }
+      const w = selectedWinnerId === b.id ? b : a;
+      const l = w.id === a.id ? b : a;
+      const K = 32;
+      const eW = 1 / (1 + Math.pow(10, ((l.elo || 1500) - (w.elo || 1500)) / 400));
+      const eL = 1 / (1 + Math.pow(10, ((w.elo || 1500) - (l.elo || 1500)) / 400));
+      w.elo = Math.round((w.elo || 1500) + K * (1 - eW));
+      l.elo = Math.round((l.elo || 1500) + K * (0 - eL));
+      w.wins = (w.wins || 0) + 1;
+      l.losses = (l.losses || 0) + 1;
+
+      logs.unshift({
+        id: 'log-' + Date.now(),
+        date: new Date().toISOString(),
+        action: 'BUY',
+        ticker: w.ticker,
+        name: `${w.name} (Arena Win)`,
+        price: w.price || 0,
+        mos: calcMoS(w.price, w.intrinsic),
+        note: `Beat ${l.ticker} in Head-to-Head Arena. New Elo: ${w.elo} vs ${l.elo}.`
+      });
+      saveState();
+      renderArena();
+      showToast(`${w.ticker} wins · Elo ${w.elo}`);
+    }
+
+    /* ================= LOG TAB ================= */
+    function renderLogs() {
+      const q = (document.getElementById('log-search').value || '').trim().toLowerCase();
+      const filtered = logs.filter(l => {
+        if (!q) return true;
+        return (l.ticker || '').toLowerCase().includes(q) ||
+               (l.name || '').toLowerCase().includes(q) ||
+               (l.note || '').toLowerCase().includes(q) ||
+               (l.action || '').toLowerCase().includes(q);
+      });
+
+      const listEl = document.getElementById('log-list');
+      if (!filtered.length) {
+        listEl.innerHTML = `<div class="card p-6 text-center text-[13px] text-[#7C7C77]">No matching decisions yet.</div>`;
+        return;
+      }
+
+      // Group by date header
+      const groups = {};
+      filtered.forEach(entry => {
+        const key = new Date(entry.date).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+        if (!groups[key]) groups[key] = [];
+        groups[key].push(entry);
+      });
+
+      listEl.innerHTML = Object.entries(groups).map(([dateLabel, entries]) => `
+        <div class="space-y-2">
+          <div class="text-[12px] font-bold text-[#7C7C77] px-1">${dateLabel}</div>
+          ${entries.map(entry => {
+            const pillClass =
+              entry.action === 'BUY' ? 'bg-[#C5F3C5] text-[#1E6B2E]' :
+              entry.action === 'HOLD' ? 'bg-[#C8B7FF]/60 text-[#4A2FB8]' :
+              'bg-[#FDE2E1] text-[#B42318]';
+            const time = new Date(entry.date).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' });
+            return `
+              <div class="card p-3.5 space-y-2">
+                <div class="flex items-center justify-between gap-3">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <div class="w-10 h-10 rounded-full bg-[#F7F7F5] border border-[#ECECE7] flex items-center justify-center font-extrabold text-[11.5px] text-[#141414] shrink-0">${(entry.ticker || '?').slice(0,2)}</div>
+                    <div class="min-w-0">
+                      <div class="text-[14px] font-bold text-[#141414] truncate">${entry.ticker} <span class="font-medium text-[#7C7C77] text-[12px]">${entry.name || ''}</span></div>
+                      <div class="flex items-center gap-2 mt-0.5">
+                        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${pillClass}">${entry.action}</span>
+                        <span class="text-[11px] text-[#7C7C77] tnum">${time}</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="text-right shrink-0">
+                    <div class="text-[14px] font-extrabold tnum text-[#141414]">$${Number(entry.price || 0).toFixed(2)}</div>
+                    <div class="text-[11px] font-semibold tnum ${(entry.mos ?? 0) >= 0 ? 'text-[#1E6B2E]' : 'text-[#B42318]'}">${(entry.mos ?? 0) >= 0 ? '+' : ''}${entry.mos ?? 0}% MOS</div>
+                  </div>
+                </div>
+                <p class="text-[12px] text-[#555550] leading-relaxed">${entry.note}</p>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `).join('');
+    }
+
+    function setLogAction(a) {
+      logAction = a;
+      document.querySelectorAll('.la-btn').forEach(btn => {
+        const active = btn.dataset.la === a;
+        if (!active) {
+          btn.className = 'la-btn flex-1 py-2 rounded-full text-[12px] font-bold bg-[#F7F7F5] text-[#555550]';
+        } else {
+          btn.className = `la-btn flex-1 py-2 rounded-full text-[12px] font-bold ${
+            a === 'BUY' ? 'bg-[#C5F3C5] text-[#1E6B2E]' :
+            a === 'HOLD' ? 'bg-[#C8B7FF] text-[#4A2FB8]' :
+            'bg-[#FDE2E1] text-[#B42318]'
+          }`;
+        }
+      });
+    }
+
+    function openLogModal() {
+      document.getElementById('l-ticker').value = '';
+      document.getElementById('l-price').value = '';
+      document.getElementById('l-note').value = '';
+      setLogAction('BUY');
+      document.getElementById('log-modal').classList.add('open');
+    }
+
+    function saveManualLog() {
+      const ticker = document.getElementById('l-ticker').value.trim().toUpperCase();
+      const price = parseFloat(document.getElementById('l-price').value) || 0;
+      const note = document.getElementById('l-note').value.trim();
+      if (!ticker || !note) {
+        showToast('Enter ticker & reasoning');
+        return;
+      }
+      const match = companies.find(c => c.ticker === ticker);
+      logs.unshift({
+        id: 'log-' + Date.now(),
+        date: new Date().toISOString(),
+        action: logAction,
+        ticker,
+        name: match ? match.name : ticker,
+        price,
+        mos: match ? calcMoS(price || match.price, match.intrinsic) : 0,
+        note
+      });
+      saveState();
+      closeModal('log-modal');
+      renderLogs();
+      showToast(`Logged ${logAction} ${ticker}`);
+    }
+
+    /* ================= MODALS & BACKUP ================= */
+    function openStockModal(mode) {
+      stockModalMode = mode;
+      const delBtn = document.getElementById('m-delete-btn');
+      if (mode === 'edit') {
+        const c = getActive();
+        document.getElementById('stock-modal-title').textContent = `Edit ${c.ticker}`;
+        document.getElementById('m-ticker').value = c.ticker || '';
+        document.getElementById('m-name').value = c.name || '';
+        document.getElementById('m-price').value = c.price ?? '';
+        document.getElementById('m-intrinsic').value = c.intrinsic ?? '';
+        document.getElementById('m-thesis').value = c.thesis || '';
+        document.getElementById('m-breaker').value = c.breaker || '';
+        delBtn.classList.remove('hidden');
+      } else {
+        document.getElementById('stock-modal-title').textContent = 'Add New Stock';
+        document.getElementById('m-ticker').value = '';
+        document.getElementById('m-name').value = '';
+        document.getElementById('m-price').value = '';
+        document.getElementById('m-intrinsic').value = '';
+        document.getElementById('m-thesis').value = '';
+        document.getElementById('m-breaker').value = '';
+        delBtn.classList.add('hidden');
+      }
+      document.getElementById('stock-modal').classList.add('open');
+    }
+
+    function saveStockModal() {
+      const ticker = document.getElementById('m-ticker').value.trim().toUpperCase();
+      if (!ticker) {
+        showToast('Ticker is required');
+        return;
+      }
+      const payload = {
+        ticker,
+        name: document.getElementById('m-name').value.trim() || ticker,
+        price: parseFloat(document.getElementById('m-price').value) || 0,
+        intrinsic: parseFloat(document.getElementById('m-intrinsic').value) || 0,
+        thesis: document.getElementById('m-thesis').value.trim(),
+        breaker: document.getElementById('m-breaker').value.trim()
+      };
+      if (stockModalMode === 'edit') {
+        Object.assign(getActive(), payload);
+        showToast(`Updated ${ticker}`);
+      } else {
+        const id = 'co-' + Date.now();
+        companies.unshift({
+          id,
+          ...payload,
+          oe: { ni: 0, da: 0, capex: 0, wc: 0 },
+          scores: { moat: 50, cash: 50, valuation: 50, balance: 50 },
+          checklist: {},
+          wins: 0,
+          losses: 0,
+          elo: 1500
+        });
+        activeId = id;
+        showToast(`Added ${ticker}`);
+      }
+      saveState();
+      closeModal('stock-modal');
+      renderHome();
+    }
+
+    function deleteActiveStock() {
+      if (companies.length <= 1) {
+        showToast('Keep at least 1 stock');
+        return;
+      }
+      const c = getActive();
+      companies = companies.filter(x => x.id !== c.id);
+      activeId = companies[0].id;
+      saveState();
+      closeModal('stock-modal');
+      renderHome();
+      showToast(`Deleted ${c.ticker}`);
+    }
+
+    function openBackupModal() {
+      document.getElementById('backup-modal').classList.add('open');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    function exportBackup() {
+      const blob = new Blob([JSON.stringify({ app: 'ThesisGate', exportedAt: new Date().toISOString(), companies, logs }, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `thesisgate-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Backup Downloaded');
+    }
+
+    function importBackup() {
+      try {
+        const parsed = JSON.parse(document.getElementById('import-json').value.trim());
+        if (!Array.isArray(parsed.companies)) throw new Error();
+        companies = parsed.companies;
+        logs = Array.isArray(parsed.logs) ? parsed.logs : [];
+        activeId = companies[0]?.id || null;
+        saveState();
+        closeModal('backup-modal');
+        renderHome();
+        showToast('Backup Restored');
+      } catch {
+        showToast('Invalid JSON');
+      }
+    }
+
+    function resetSeed() {
+      localStorage.removeItem(STORE_COMPANIES);
+      localStorage.removeItem(STORE_LOGS);
+      activeId = null;
+      loadState();
+      closeModal('backup-modal');
+      renderHome();
+      showToast('Reset to AAPL & JD');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      renderHome();
+    });
+  </script>
+</body>
+</html>
+```
