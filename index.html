@@ -1,0 +1,491 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ThesisGate</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --bg-grouped: #F2F2F7;
+      --bg-card: #FFFFFF;
+      --bg-tertiary: #F2F2F7;
+      --label-primary: #1C1C1E;
+      --label-secondary: #8E8E93;
+      --label-tertiary: #AEAEB2;
+      --separator: #E5E5EA;
+      --apple-blue: #007AFF;
+      --apple-blue-hover: #0066D6;
+      --apple-green: #34C759;
+      --apple-red: #FF3B30;
+      --apple-orange: #FF9500;
+      --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.04), 0 4px 16px rgba(0, 0, 0, 0.03);
+      --ease-apple: cubic-bezier(0.25, 0.1, 0.25, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-grouped);
+      color: var(--label-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .tnum {
+      font-feature-settings: "tnum" 1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Frosted Glass Sticky Header */
+    .apple-header {
+      background: rgba(242, 242, 247, 0.8);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 0.5px solid rgba(60, 60, 67, 0.12);
+    }
+
+    /* Apple Surface Card */
+    .apple-card {
+      background: var(--bg-card);
+      border-radius: 16px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .apple-inner {
+      background: #F7F7FA;
+      border-radius: 12px;
+    }
+
+    /* Segmented Control */
+    .segmented-control {
+      display: inline-grid;
+      grid-auto-flow: column;
+      grid-auto-columns: 1fr;
+      background: rgba(118, 118, 128, 0.12);
+      border-radius: 9999px;
+      padding: 3px;
+      position: relative;
+    }
+
+    .segmented-btn {
+      border: none;
+      background: transparent;
+      color: var(--label-primary);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 6px 18px;
+      border-radius: 9999px;
+      cursor: pointer;
+      transition: background-color 0.2s var(--ease-apple), box-shadow 0.2s var(--ease-apple), color 0.18s var(--ease-apple);
+      white-space: nowrap;
+    }
+
+    .segmented-btn.active {
+      background: #FFFFFF;
+      font-weight: 600;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08), 0 1px 1px rgba(0, 0, 0, 0.04);
+    }
+
+    /* Pill Selector */
+    .pill-btn {
+      border-radius: 9999px;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 16px;
+      transition: all 0.18s var(--ease-apple);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .pill-btn.active {
+      background: var(--apple-blue);
+      color: #FFFFFF;
+      box-shadow: 0 2px 8px rgba(0, 122, 255, 0.28);
+    }
+
+    .pill-btn.inactive {
+      background: #FFFFFF;
+      color: var(--label-primary);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+    }
+
+    .pill-btn.inactive:hover {
+      background: #F9F9FC;
+    }
+
+    /* Native-feel Inputs */
+    .apple-input {
+      width: 100%;
+      background: #F2F2F7;
+      border: 1.5px solid transparent;
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 14px;
+      color: var(--label-primary);
+      outline: none;
+      transition: background-color 0.18s var(--ease-apple), border-color 0.18s var(--ease-apple), box-shadow 0.18s var(--ease-apple);
+    }
+
+    .apple-input:focus {
+      background: #FFFFFF;
+      border-color: var(--apple-blue);
+      box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.12);
+    }
+
+    .apple-input::placeholder {
+      color: var(--label-tertiary);
+    }
+
+    /* iOS Circular Checkbox */
+    .ios-check {
+      width: 22px;
+      height: 22px;
+      border-radius: 9999px;
+      border: 1.75px solid #C7C7CC;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: #FFFFFF;
+      transition: all 0.18s var(--ease-apple);
+      cursor: pointer;
+    }
+
+    .ios-check.checked {
+      background: var(--apple-blue);
+      border-color: var(--apple-blue);
+      transform: scale(1.03);
+    }
+
+    .ios-check svg {
+      width: 12px;
+      height: 12px;
+      stroke: #FFFFFF;
+      stroke-width: 2.6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+      opacity: 0;
+      transform: scale(0.6);
+      transition: all 0.18s var(--ease-apple);
+    }
+
+    .ios-check.checked svg {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* Apple Range Slider */
+    input[type="range"].apple-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 4px;
+      border-radius: 9999px;
+      background: #E5E5EA;
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"].apple-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 9999px;
+      background: #FFFFFF;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18), 0 0 0 0.5px rgba(0, 0, 0, 0.06);
+      cursor: pointer;
+      transition: transform 0.15s var(--ease-apple);
+    }
+
+    input[type="range"].apple-slider::-webkit-slider-thumb:active {
+      transform: scale(1.1);
+    }
+
+    input[type="range"].apple-slider::-moz-range-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: 9999px;
+      background: #FFFFFF;
+      border: 0.5px solid rgba(0, 0, 0, 0.06);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18);
+      cursor: pointer;
+    }
+
+    /* Hide scrollbar on horizontal pill bar */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Soft hairline divider */
+    .apple-divider {
+      border-bottom: 0.5px solid var(--separator);
+    }
+
+    /* Smooth expandable info panel */
+    .info-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.22s var(--ease-apple), opacity 0.2s var(--ease-apple);
+      opacity: 0;
+    }
+    .info-panel.open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+    .info-panel > div {
+      overflow: hidden;
+    }
+
+    /* Soft select dropdown */
+    select.apple-select {
+      appearance: none;
+      -webkit-appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238E8E93' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      padding-right: 34px;
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-16">
+
+  <!-- Toast Pill Notification -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-200 translate-y-2">
+    <div class="bg-[#1C1C1E]/90 backdrop-blur-md text-white text-[13px] font-medium px-4 py-2 rounded-full shadow-lg" id="toast-text"></div>
+  </div>
+
+  <!-- Apple-Style Alert Sheet (No native alert/confirm) -->
+  <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/25 backdrop-blur-sm p-4">
+    <div class="w-full max-w-xs bg-white/95 backdrop-blur-xl rounded-2xl shadow-2xl overflow-hidden text-center">
+      <div class="p-5 pb-4">
+        <h3 id="confirm-title" class="text-[16px] font-semibold text-[#1C1C1E] mb-1">Confirm</h3>
+        <p id="confirm-message" class="text-[13px] text-[#8E8E93] leading-relaxed"></p>
+      </div>
+      <div class="grid grid-cols-2 border-t border-[#E5E5EA]">
+        <button id="confirm-cancel-btn" class="py-3 text-[15px] font-normal text-[#007AFF] border-r border-[#E5E5EA] hover:bg-black/5 transition-colors">Cancel</button>
+        <button id="confirm-ok-btn" class="py-3 text-[15px] font-semibold text-[#FF3B30] hover:bg-black/5 transition-colors">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Translucent Sticky Header with Segmented Control -->
+  <header class="apple-header sticky top-0 z-40">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <div class="w-7 h-7 rounded-lg bg-[#007AFF] flex items-center justify-center shadow-sm">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </div>
+          <span class="text-[17px] font-semibold tracking-tight text-[#1C1C1E]">ThesisGate</span>
+        </div>
+        <button onclick="exportBackup()" class="sm:hidden text-[13px] font-medium text-[#007AFF] hover:opacity-75 transition-opacity">Export</button>
+      </div>
+
+      <div class="segmented-control w-full sm:w-auto">
+        <button data-tab="checklist" onclick="switchTab('checklist')" class="segmented-btn active">Checklist</button>
+        <button data-tab="arena" onclick="switchTab('arena')" class="segmented-btn">Arena</button>
+        <button data-tab="log" onclick="switchTab('log')" class="segmented-btn">Log</button>
+      </div>
+
+      <div class="hidden sm:flex items-center gap-4">
+        <button onclick="exportBackup()" class="text-[13px] font-medium text-[#007AFF] hover:opacity-70 transition-opacity">Export</button>
+        <button onclick="confirmResetData()" class="text-[13px] font-medium text-[#8E8E93] hover:text-[#FF3B30] transition-colors">Reset</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="mx-auto max-w-4xl px-4 sm:px-6 pt-6 space-y-6">
+
+    <!-- ========================================== -->
+    <!-- TAB 1: CHECKLIST (PRE-BUY SCORECARD)       -->
+    <!-- ========================================== -->
+    <section id="tab-checklist" class="space-y-5">
+
+      <!-- Horizontal Pill Selector -->
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="company-pills">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Company Identity & Valuation Card -->
+      <div class="apple-card p-5 sm:p-6 space-y-5">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <h1 class="text-[20px] font-bold tracking-tight text-[#1C1C1E]" id="header-company-title">New Company</h1>
+            <p class="text-[13px] text-[#8E8E93]">Pre-buy scorecard &amp; margin of safety gate</p>
+          </div>
+          <div id="mos-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[13px] font-semibold tnum bg-[#F2F2F7] text-[#8E8E93]">
+            MoS —
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3.5">
+          <div class="sm:col-span-3">
+            <label class="block text-[12px] font-medium text-[#8E8E93] mb-1.5 ml-1">Ticker</label>
+            <input id="inp-ticker" type="text" placeholder="JD" class="apple-input tnum uppercase font-semibold" />
+          </div>
+          <div class="sm:col-span-9">
+            <label class="block text-[12px] font-medium text-[#8E8E93] mb-1.5 ml-1">Company Name</label>
+            <input id="inp-name" type="text" placeholder="JD.com, Inc." class="apple-input" />
+          </div>
+          <div class="sm:col-span-6">
+            <label class="block text-[12px] font-medium text-[#8E8E93] mb-1.5 ml-1">Current Price ($)</label>
+            <input id="inp-price" type="number" step="0.01" placeholder="0.00" oninput="updateLiveMargin()" class="apple-input tnum" />
+          </div>
+          <div class="sm:col-span-6">
+            <label class="block text-[12px] font-medium text-[#8E8E93] mb-1.5 ml-1">Estimated Intrinsic Value ($)</label>
+            <input id="inp-intrinsic" type="number" step="0.01" placeholder="0.00" oninput="updateLiveMargin()" class="apple-input tnum" />
+          </div>
+        </div>
+
+        <div class="space-y-3.5 pt-1">
+          <div>
+            <label class="block text-[12px] font-medium text-[#8E8E93] mb-1.5 ml-1">2-Sentence Business Explanation</label>
+            <textarea id="inp-thesis" rows="2" placeholder="What does it sell, how does it make money, and why is its moat durable?" class="apple-input resize-y"></textarea>
+          </div>
+          <div>
+            <label class="block text-[12px] font-medium text-[#FF3B30] mb-1.5 ml-1">#1 Thesis-Breaker</label>
+            <textarea id="inp-breaker" rows="2" placeholder="What specific event or metric would force you to sell?" class="apple-input resize-y"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- Two-Column Desktop Split: Owner Earnings + Weighted Scorecard -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+        <!-- Owner Earnings Calculator Card -->
+        <div class="apple-card p-5 sm:p-6 flex flex-col justify-between space-y-4">
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <h2 class="text-[16px] font-semibold text-[#1C1C1E]">Owner Earnings</h2>
+              <button type="button" onclick="toggleInfo('info-oe')" aria-label="Owner earnings formula info" class="w-5 h-5 rounded-full border border-[#C7C7CC] text-[#8E8E93] text-[11px] font-semibold flex items-center justify-center hover:border-[#007AFF] hover:text-[#007AFF] transition-colors">i</button>
+            </div>
+            <p class="text-[12px] text-[#8E8E93]">True cash available to owners (use matching units, e.g. $B)</p>
+
+            <div id="info-oe" class="info-panel mt-2">
+              <div>
+                <div class="bg-[#007AFF]/8 text-[#1C1C1E] rounded-xl px-3.5 py-2.5 text-[12px] leading-relaxed">
+                  <strong>Formula:</strong> Net Income + D&amp;A &minus; Maintenance CapEx &plusmn; Working Capital Change. If Owner Earnings sits well below Net Income, accounting profits may overstate real cash.
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 mt-4">
+              <div>
+                <label class="block text-[11px] font-medium text-[#8E8E93] mb-1 ml-1">Net Income (+)</label>
+                <input id="oe-ni" type="number" step="0.1" placeholder="0.0" oninput="updateOwnerEarnings()" class="apple-input tnum" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-medium text-[#8E8E93] mb-1 ml-1">D&amp;A (+)</label>
+                <input id="oe-da" type="number" step="0.1" placeholder="0.0" oninput="updateOwnerEarnings()" class="apple-input tnum" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-medium text-[#8E8E93] mb-1 ml-1">Maint. CapEx (&minus;)</label>
+                <input id="oe-capex" type="number" step="0.1" placeholder="0.0" oninput="updateOwnerEarnings()" class="apple-input tnum" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-medium text-[#8E8E93] mb-1 ml-1">Working Cap (&plusmn;)</label>
+                <input id="oe-wc" type="number" step="0.1" placeholder="0.0" oninput="updateOwnerEarnings()" class="apple-input tnum" />
+              </div>
+            </div>
+          </div>
+
+          <div class="apple-inner px-4 py-3 flex items-center justify-between">
+            <div>
+              <div class="text-[12px] font-medium text-[#8E8E93]">Computed Owner Earnings</div>
+              <div id="oe-compare" class="text-[11px] text-[#8E8E93]">vs. Net Income</div>
+            </div>
+            <div id="oe-output" class="text-[22px] font-bold tnum text-[#34C759]">0.00</div>
+          </div>
+        </div>
+
+        <!-- Weighted Quality Scorecard Card -->
+        <div class="apple-card p-5 sm:p-6 space-y-4">
+          <div class="flex items-start justify-between">
+            <div>
+              <h2 class="text-[16px] font-semibold text-[#1C1C1E]">Weighted Scorecard</h2>
+              <p class="text-[12px] text-[#8E8E93]">Rate each pillar from 1 to 10</p>
+            </div>
+            <div class="text-right">
+              <div class="text-[24px] font-bold leading-none tnum text-[#007AFF]"><span id="weighted-total">5.0</span><span class="text-[13px] font-medium text-[#8E8E93]"> /10</span></div>
+            </div>
+          </div>
+
+          <div class="space-y-4 pt-1">
+            <div>
+              <div class="flex justify-between text-[13px] mb-1.5">
+                <span class="font-medium text-[#1C1C1E]">Moat &amp; Business Quality <span class="text-[#8E8E93] font-normal">30%</span></span>
+                <span id="val-moat" class="tnum font-semibold text-[#1C1C1E]">5.0</span>
+              </div>
+              <input id="sl-moat" type="range" min="1" max="10" step="0.5" value="5" oninput="updateSliders()" class="apple-slider" />
+            </div>
+
+            <div>
+              <div class="flex justify-between text-[13px] mb-1.5">
+                <span class="font-medium text-[#1C1C1E]">Cash &amp; Owner Earnings <span class="text-[#8E8E93] font-normal">25%</span></span>
+                <span id="val-cash" class="tnum font-semibold text-[#1C1C1E]">5.0</span>
+              </div>
+              <input id="sl-cash" type="range" min="1" max="10" step="0.5" value="5" oninput="updateSliders()" class="apple-slider" />
+            </div>
+
+            <div>
+              <div class="flex justify-between text-[13px] mb-1.5">
+                <span class="font-medium text-[#1C1C1E]">Valuation / Margin of Safety <span class="text-[#8E8E93] font-normal">25%</span></span>
+                <span id="val-valuation" class="tnum font-semibold text-[#1C1C1E]">5.0</span>
+              </div>
+              <input id="sl-valuation" type="range" min="1" max="10" step="0.5" value="5" oninput="updateSliders()" class="apple-slider" />
+            </div>
+
+            <div>
+              <div class="flex justify-between text-[13px] mb-1.5">
+                <span class="font-medium text-[#1C1C1E]">Balance Sheet &amp; Management <span class="text-[#8E8E93] font-normal">20%</span></span>
+                <span id="val-balance" class="tnum font-semibold text-[#1C1C1E]">5.0</span>
+              </div>
+              <input id="sl-balance" type="range" min="1" max="10" step="0.5" value="5" oninput="updateSliders()" class="apple-slider" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pre-Buy Checklist Header -->
+      <div class="flex items-center justify-between px-1 pt-2">
+        <h2 class="text-[18px] font-bold tracking-tight text-[#1C1C1E]">Pre-Buy Checklist</h2>
+        <span id="checklist-progress" class="text-[13px] font-semibold tnum text-[#007AFF]">0 of 11 completed</span>
+      </div>
+
+      <!-- 4 Inset Checklist Groups -->
+      <div id="checklist-container" class="space-y-4">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Action Row -->
+      <div class="flex flex-col-reverse sm:flex-row items-center justify-between gap-3 pt-2">
+        <button id="btn-delete-company" onclick="deleteCurrentCompany()" class="text-[14px] font-medium text-[#FF3B30] px-4 py-2 rounded-full hover:bg-[#FF3B30]/10 transition-colors">
+          Delete Company
+        </button>
+        <button onclick="saveCompany()" class="w-full sm:w-auto bg-[#007AFF] hover:bg-[#0066D6] text-white text-[15px] font-semibold px-7 py-2.5 rounded-full shadow-sm transition-all active:scale-[0.98]">
+          Save Company
+        </button>
+      </div>
+    </section>
+
+    <!-- =======================================
